@@ -1,0 +1,2160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VEXORA 2026 - Stranger Things Hackathon</title>
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Animate.css -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css">
+    <!-- Stranger Things Font -->
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700;800;900&family=Orbitron:wght@400;700;900&family=Roboto:wght@300;400;700&family=Creepster&family=Bebas+Neue&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-color: #e11d48; /* Demogorgon Red */
+            --secondary-color: #3b82f6; /* Eleven Blue */
+            --accent-color: #8b5cf6; /* Upside Down Purple */
+            --neon-green: #10b981; /* Portal Green */
+            --dark-bg: #0a0a0a;
+            --darker-bg: #030712;
+            --text-color: #f3f4f6;
+            --card-bg: rgba(15, 23, 42, 0.9);
+            --neon-glow: 0 0 10px currentColor, 0 0 20px currentColor, 0 0 40px currentColor;
+        }
+
+        body {
+            background-color: var(--darker-bg);
+            color: var(--text-color);
+            font-family: 'Roboto', sans-serif;
+            overflow-x: hidden;
+            position: relative;
+            background-image: 
+                radial-gradient(circle at 10% 20%, rgba(139, 92, 246, 0.2) 0%, transparent 25%),
+                radial-gradient(circle at 90% 30%, rgba(59, 130, 246, 0.2) 0%, transparent 25%),
+                radial-gradient(circle at 50% 80%, rgba(225, 29, 72, 0.2) 0%, transparent 35%),
+                url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="200" height="200" viewBox="0 0 200 200"><defs><pattern id="grid" width="20" height="20" patternUnits="userSpaceOnUse"><path d="M 20 0 L 0 0 0 20" fill="none" stroke="rgba(59,130,246,0.05)" stroke-width="0.5"/></pattern></defs><rect width="100%" height="100%" fill="url(%23grid)"/></svg>');
+        }
+
+        /* VHS Overlay */
+        .vhs-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: 
+                repeating-linear-gradient(
+                    0deg,
+                    rgba(0, 0, 0, 0.15) 0px,
+                    rgba(0, 0, 0, 0.15) 1px,
+                    transparent 1px,
+                    transparent 2px
+                ),
+                url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="100%" height="100%"><filter id="noise"><feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="1" stitchTiles="stitch"/></filter><rect width="100%" height="100%" filter="url(%23noise)" opacity="0.1"/></svg>');
+            pointer-events: none;
+            z-index: 9999;
+            mix-blend-mode: overlay;
+            opacity: 0.4;
+        }
+
+        /* CRT Monitor Effect */
+        .crt::after {
+            content: " ";
+            display: block;
+            position: fixed;
+            top: 0;
+            left: 0;
+            bottom: 0;
+            right: 0;
+            background: linear-gradient(rgba(18, 16, 16, 0) 50%, rgba(0, 0, 0, 0.25) 50%);
+            background-size: 100% 4px;
+            z-index: 10000;
+            pointer-events: none;
+            opacity: 0.2;
+        }
+
+        /* Stranger Things Title Animation */
+        .stranger-title {
+            font-family: 'Creepster', cursive;
+            font-weight: 400;
+            font-size: 5.5rem;
+            letter-spacing: 4px;
+            color: transparent;
+            background: linear-gradient(45deg, var(--primary-color), var(--accent-color), var(--secondary-color));
+            background-size: 200% 200%;
+            -webkit-background-clip: text;
+            background-clip: text;
+            text-shadow: 
+                0 0 10px rgba(225, 29, 72, 0.5),
+                0 0 20px rgba(139, 92, 246, 0.3);
+            position: relative;
+            display: inline-block;
+            animation: titleGlow 3s ease-in-out infinite alternate;
+        }
+
+        @keyframes titleGlow {
+            0% {
+                background-position: 0% 50%;
+                text-shadow: 
+                    0 0 10px rgba(225, 29, 72, 0.5),
+                    0 0 20px rgba(139, 92, 246, 0.3);
+            }
+            100% {
+                background-position: 100% 50%;
+                text-shadow: 
+                    0 0 15px rgba(225, 29, 72, 0.7),
+                    0 0 30px rgba(139, 92, 246, 0.5),
+                    0 0 45px rgba(59, 130, 246, 0.3);
+            }
+        }
+
+        .stranger-title::before {
+            content: 'VEXORA';
+            position: absolute;
+            top: 4px;
+            left: 4px;
+            color: black;
+            z-index: -2;
+        }
+
+        .stranger-title::after {
+            content: '';
+            position: absolute;
+            bottom: -20px;
+            left: 0;
+            width: 100%;
+            height: 6px;
+            background: linear-gradient(90deg, 
+                transparent, 
+                var(--primary-color), 
+                var(--accent-color), 
+                var(--secondary-color), 
+                transparent);
+            border-radius: 3px;
+            filter: blur(2px);
+        }
+
+        /* Upside Down Text */
+        .upside-down {
+            display: inline-block;
+            transform: rotate(180deg);
+            color: var(--accent-color);
+            font-family: 'Orbitron', sans-serif;
+            font-weight: 900;
+            margin-left: 15px;
+            text-shadow: 0 0 10px var(--accent-color);
+            animation: float 4s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: rotate(180deg) translateY(0); }
+            50% { transform: rotate(180deg) translateY(-10px); }
+        }
+
+        /* Navbar */
+        .navbar {
+            background: linear-gradient(to bottom, rgba(10, 10, 10, 1), rgba(10, 10, 10, 0.9));
+            backdrop-filter: blur(15px);
+            border-bottom: 3px solid;
+            border-image: linear-gradient(90deg, var(--primary-color), var(--accent-color), var(--secondary-color)) 1;
+            padding: 20px 0;
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            z-index: 1000;
+        }
+
+        .navbar-brand {
+            font-family: 'Orbitron', sans-serif;
+            font-weight: 900;
+            font-size: 2.2rem;
+            background: linear-gradient(45deg, var(--primary-color), var(--secondary-color));
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            position: relative;
+            display: flex;
+            align-items: center;
+        }
+
+        .navbar-brand .beta {
+            font-size: 1rem;
+            background: var(--neon-green);
+            color: black;
+            padding: 2px 6px;
+            border-radius: 12px;
+            margin-left: 8px;
+            font-weight: bold;
+        }
+
+        .nav-link {
+            color: var(--text-color) !important;
+            font-weight: 700;
+            font-family: 'Montserrat', sans-serif;
+            margin: 0 10px;
+            position: relative;
+            padding: 10px 0 !important;
+            transition: all 0.3s ease;
+        }
+
+        .nav-link::before {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 3px;
+            background: linear-gradient(90deg, var(--primary-color), var(--secondary-color));
+            border-radius: 2px;
+            transition: width 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .nav-link:hover::before {
+            width: 100%;
+        }
+
+        .nav-link:hover {
+            color: var(--secondary-color) !important;
+            transform: translateY(-2px);
+        }
+
+        /* Hero Section */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            position: relative;
+            overflow: hidden;
+            padding-top: 120px;
+        }
+
+        .hero-bg {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: 
+                radial-gradient(circle at 20% 30%, rgba(139, 92, 246, 0.3) 0%, transparent 50%),
+                radial-gradient(circle at 80% 70%, rgba(59, 130, 246, 0.3) 0%, transparent 50%),
+                radial-gradient(circle at 40% 80%, rgba(225, 29, 72, 0.3) 0%, transparent 50%);
+            z-index: -2;
+            animation: pulseBackground 10s ease-in-out infinite alternate;
+        }
+
+        @keyframes pulseBackground {
+            0% { opacity: 0.7; }
+            100% { opacity: 1; }
+        }
+
+        /* Portal Elements */
+        .portal {
+            position: absolute;
+            width: 400px;
+            height: 400px;
+            border-radius: 50%;
+            background: radial-gradient(circle, var(--accent-color) 0%, transparent 70%);
+            filter: blur(60px);
+            opacity: 0.15;
+            z-index: -1;
+            animation: portalSpin 40s infinite linear;
+        }
+
+        @keyframes portalSpin {
+            0% { transform: rotate(0deg) scale(1); }
+            50% { transform: rotate(180deg) scale(1.2); }
+            100% { transform: rotate(360deg) scale(1); }
+        }
+
+        /* Demogorgon Elements */
+        .demogorgon {
+            position: absolute;
+            width: 150px;
+            height: 150px;
+            background: radial-gradient(circle, var(--primary-color) 0%, transparent 70%);
+            border-radius: 50%;
+            filter: blur(20px);
+            opacity: 0.1;
+            z-index: -1;
+            animation: demogorgonFloat 20s infinite ease-in-out;
+        }
+
+        @keyframes demogorgonFloat {
+            0%, 100% { transform: translate(0, 0) scale(1); }
+            25% { transform: translate(100px, 100px) scale(1.2); }
+            50% { transform: translate(50px, -50px) scale(0.8); }
+            75% { transform: translate(-100px, 50px) scale(1.1); }
+        }
+
+        /* Countdown */
+        .countdown {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            margin: 50px 0;
+            perspective: 1000px;
+        }
+
+        .countdown-item {
+            background: linear-gradient(145deg, rgba(15, 23, 42, 0.9), rgba(30, 41, 59, 0.9));
+            border-radius: 20px;
+            padding: 30px;
+            min-width: 140px;
+            text-align: center;
+            border: 2px solid transparent;
+            background-clip: padding-box;
+            position: relative;
+            box-shadow: 
+                0 10px 30px rgba(0, 0, 0, 0.5),
+                inset 0 1px 0 rgba(255, 255, 255, 0.1);
+            transition: all 0.3s ease;
+            transform-style: preserve-3d;
+        }
+
+        .countdown-item::before {
+            content: '';
+            position: absolute;
+            top: -2px;
+            left: -2px;
+            right: -2px;
+            bottom: -2px;
+            background: linear-gradient(45deg, var(--primary-color), var(--accent-color), var(--secondary-color));
+            border-radius: 22px;
+            z-index: -1;
+            opacity: 0.7;
+        }
+
+        .countdown-item:hover {
+            transform: translateY(-10px) rotateX(10deg);
+            box-shadow: 
+                0 20px 40px rgba(225, 29, 72, 0.3),
+                inset 0 1px 0 rgba(255, 255, 255, 0.2);
+        }
+
+        .countdown-value {
+            font-size: 4.5rem;
+            font-weight: 900;
+            color: var(--primary-color);
+            font-family: 'Orbitron', sans-serif;
+            text-shadow: 0 0 20px var(--primary-color);
+            line-height: 1;
+        }
+
+        .countdown-label {
+            font-size: 1.2rem;
+            color: #94a3b8;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            margin-top: 15px;
+            font-family: 'Bebas Neue', sans-serif;
+        }
+
+        /* Section Styling */
+        .section-title {
+            font-family: 'Creepster', cursive;
+            font-size: 4rem;
+            color: var(--text-color);
+            position: relative;
+            padding-bottom: 25px;
+            margin-bottom: 60px;
+            text-align: center;
+            letter-spacing: 2px;
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 300px;
+            height: 6px;
+            background: linear-gradient(90deg, transparent, var(--primary-color), var(--secondary-color), transparent);
+            border-radius: 3px;
+            box-shadow: 0 0 10px var(--primary-color);
+        }
+
+        /* Timeline */
+        .timeline-container {
+            position: relative;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 60px 0;
+        }
+
+        .timeline-container::after {
+            content: '';
+            position: absolute;
+            width: 8px;
+            background: linear-gradient(to bottom, var(--primary-color), var(--accent-color), var(--secondary-color));
+            top: 0;
+            bottom: 0;
+            left: 50%;
+            margin-left: -4px;
+            border-radius: 4px;
+            box-shadow: 0 0 20px var(--accent-color);
+        }
+
+        .timeline-item {
+            padding: 20px 50px;
+            position: relative;
+            width: 50%;
+            box-sizing: border-box;
+            margin-bottom: 80px;
+            opacity: 0;
+            transform: translateY(50px);
+            transition: all 0.6s ease;
+        }
+
+        .timeline-item.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .timeline-item:nth-child(odd) {
+            left: 0;
+        }
+
+        .timeline-item:nth-child(even) {
+            left: 50%;
+        }
+
+        .timeline-content {
+            padding: 40px;
+            background: linear-gradient(145deg, rgba(15, 23, 42, 0.95), rgba(30, 41, 59, 0.95));
+            border-radius: 20px;
+            border: 2px solid transparent;
+            background-clip: padding-box;
+            position: relative;
+            box-shadow: 
+                0 15px 35px rgba(0, 0, 0, 0.5),
+                inset 0 1px 0 rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            overflow: hidden;
+        }
+
+        .timeline-content::before {
+            content: '';
+            position: absolute;
+            top: -2px;
+            left: -2px;
+            right: -2px;
+            bottom: -2px;
+            background: linear-gradient(45deg, var(--primary-color), var(--accent-color), var(--secondary-color));
+            border-radius: 22px;
+            z-index: -1;
+            opacity: 0.6;
+        }
+
+        .timeline-content::after {
+            content: '';
+            position: absolute;
+            width: 40px;
+            height: 40px;
+            background: var(--primary-color);
+            border-radius: 50%;
+            top: 40px;
+            z-index: 1;
+            box-shadow: 
+                0 0 0 8px rgba(225, 29, 72, 0.3),
+                0 0 0 16px rgba(225, 29, 72, 0.1),
+                0 0 30px var(--primary-color);
+        }
+
+        .timeline-item:nth-child(odd) .timeline-content::after {
+            right: -70px;
+        }
+
+        .timeline-item:nth-child(even) .timeline-content::after {
+            left: -70px;
+        }
+
+        .timeline-date {
+            font-family: 'Orbitron', sans-serif;
+            font-weight: 700;
+            color: var(--primary-color);
+            font-size: 1.4rem;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        /* Gallery */
+        .gallery-container {
+            position: relative;
+            padding: 60px 0;
+        }
+
+        .gallery-item {
+            border-radius: 20px;
+            overflow: hidden;
+            position: relative;
+            height: 350px;
+            cursor: pointer;
+            transform: scale(0.95);
+            transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .gallery-item:hover {
+            transform: scale(1);
+            z-index: 10;
+        }
+
+        .gallery-item::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(to bottom, transparent, rgba(0, 0, 0, 0.9));
+            z-index: 1;
+        }
+
+        .gallery-img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.8s ease;
+        }
+
+        .gallery-item:hover .gallery-img {
+            transform: scale(1.1);
+        }
+
+        .gallery-caption {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            padding: 30px;
+            z-index: 2;
+            transform: translateY(100%);
+            transition: transform 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+            background: linear-gradient(to top, rgba(0, 0, 0, 0.9), transparent);
+        }
+
+        .gallery-item:hover .gallery-caption {
+            transform: translateY(0);
+        }
+
+        /* Registration Form */
+        .registration-form {
+            background: linear-gradient(145deg, rgba(15, 23, 42, 0.95), rgba(30, 41, 59, 0.95));
+            border-radius: 25px;
+            padding: 50px;
+            border: 2px solid transparent;
+            background-clip: padding-box;
+            position: relative;
+            box-shadow: 
+                0 20px 60px rgba(0, 0, 0, 0.6),
+                inset 0 1px 0 rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(15px);
+        }
+
+        .registration-form::before {
+            content: '';
+            position: absolute;
+            top: -2px;
+            left: -2px;
+            right: -2px;
+            bottom: -2px;
+            background: linear-gradient(45deg, var(--primary-color), var(--accent-color), var(--secondary-color));
+            border-radius: 27px;
+            z-index: -1;
+            opacity: 0.7;
+        }
+
+        .form-control {
+            background: rgba(30, 41, 59, 0.7);
+            border: 2px solid rgba(59, 130, 246, 0.3);
+            color: var(--text-color);
+            border-radius: 12px;
+            padding: 18px;
+            font-size: 1.1rem;
+            transition: all 0.3s ease;
+        }
+
+        .form-control:focus {
+            background: rgba(30, 41, 59, 0.9);
+            border-color: var(--secondary-color);
+            box-shadow: 
+                0 0 0 0.3rem rgba(59, 130, 246, 0.25),
+                0 0 20px rgba(59, 130, 246, 0.5);
+            color: var(--text-color);
+            transform: translateY(-2px);
+        }
+
+        /* Progress Bar */
+        .progress-container {
+            margin: 40px 0;
+        }
+
+        .progress-label {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 10px;
+            font-family: 'Orbitron', sans-serif;
+        }
+
+        .progress {
+            height: 20px;
+            background-color: rgba(30, 41, 59, 0.7);
+            border-radius: 10px;
+            overflow: hidden;
+        }
+
+        .progress-bar {
+            background: linear-gradient(90deg, var(--primary-color), var(--accent-color), var(--secondary-color));
+            transition: width 1s ease;
+        }
+
+        /* Live Stats */
+        .stats-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 30px;
+            margin: 60px 0;
+        }
+
+        .stat-card {
+            background: linear-gradient(145deg, rgba(15, 23, 42, 0.9), rgba(30, 41, 59, 0.9));
+            border-radius: 20px;
+            padding: 30px;
+            text-align: center;
+            border: 2px solid transparent;
+            background-clip: padding-box;
+            position: relative;
+            transition: all 0.3s ease;
+        }
+
+        .stat-card::before {
+            content: '';
+            position: absolute;
+            top: -2px;
+            left: -2px;
+            right: -2px;
+            bottom: -2px;
+            background: linear-gradient(45deg, var(--primary-color), var(--accent-color), var(--secondary-color));
+            border-radius: 22px;
+            z-index: -1;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .stat-card:hover::before {
+            opacity: 0.7;
+        }
+
+        .stat-card:hover {
+            transform: translateY(-10px);
+        }
+
+        .stat-value {
+            font-size: 3.5rem;
+            font-weight: 900;
+            font-family: 'Orbitron', sans-serif;
+            background: linear-gradient(45deg, var(--primary-color), var(--secondary-color));
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            line-height: 1;
+        }
+
+        /* Leaderboard */
+        .leaderboard {
+            background: linear-gradient(145deg, rgba(15, 23, 42, 0.95), rgba(30, 41, 59, 0.95));
+            border-radius: 25px;
+            padding: 40px;
+            border: 2px solid transparent;
+            background-clip: padding-box;
+            position: relative;
+            margin: 60px 0;
+        }
+
+        .leaderboard::before {
+            content: '';
+            position: absolute;
+            top: -2px;
+            left: -2px;
+            right: -2px;
+            bottom: -2px;
+            background: linear-gradient(45deg, var(--primary-color), var(--accent-color), var(--secondary-color));
+            border-radius: 27px;
+            z-index: -1;
+            opacity: 0.5;
+        }
+
+        .leaderboard-item {
+            display: flex;
+            align-items: center;
+            padding: 20px;
+            background: rgba(30, 41, 59, 0.5);
+            border-radius: 15px;
+            margin-bottom: 15px;
+            transition: all 0.3s ease;
+        }
+
+        .leaderboard-item:hover {
+            background: rgba(30, 41, 59, 0.8);
+            transform: translateX(10px);
+        }
+
+        /* Footer */
+        .footer {
+            background: linear-gradient(to bottom, rgba(10, 10, 10, 1), rgba(5, 5, 5, 1));
+            border-top: 3px solid;
+            border-image: linear-gradient(90deg, var(--primary-color), var(--accent-color), var(--secondary-color)) 1;
+            padding: 80px 0 40px;
+            margin-top: 120px;
+            position: relative;
+        }
+
+        .footer::before {
+            content: '';
+            position: absolute;
+            top: -3px;
+            left: 0;
+            width: 100%;
+            height: 6px;
+            background: linear-gradient(90deg, var(--primary-color), var(--accent-color), var(--secondary-color));
+        }
+
+        /* Responsive */
+        @media (max-width: 992px) {
+            .timeline-container::after {
+                left: 31px;
+            }
+            
+            .timeline-item {
+                width: 100%;
+                padding-left: 80px;
+                padding-right: 30px;
+            }
+            
+            .timeline-item:nth-child(even) {
+                left: 0;
+            }
+            
+            .timeline-item:nth-child(odd) .timeline-content::after,
+            .timeline-item:nth-child(even) .timeline-content::after {
+                left: -70px;
+            }
+            
+            .stranger-title {
+                font-size: 4rem;
+            }
+            
+            .section-title {
+                font-size: 3rem;
+            }
+            
+            .countdown-item {
+                min-width: 120px;
+                padding: 20px;
+            }
+            
+            .countdown-value {
+                font-size: 3.5rem;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .stranger-title {
+                font-size: 3rem;
+            }
+            
+            .section-title {
+                font-size: 2.5rem;
+            }
+            
+            .countdown {
+                flex-wrap: wrap;
+                gap: 20px;
+            }
+            
+            .countdown-item {
+                min-width: 100px;
+            }
+            
+            .countdown-value {
+                font-size: 2.8rem;
+            }
+            
+            .registration-form {
+                padding: 30px;
+            }
+        }
+
+        /* Terminal Window */
+        .terminal {
+            background: rgba(0, 0, 0, 0.9);
+            border-radius: 15px;
+            padding: 25px;
+            font-family: 'Courier New', monospace;
+            border: 2px solid var(--neon-green);
+            box-shadow: 0 0 30px rgba(16, 185, 129, 0.3);
+            max-width: 800px;
+            margin: 40px auto;
+            overflow: hidden;
+        }
+
+        .terminal-header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .terminal-dots {
+            display: flex;
+            gap: 8px;
+            margin-right: 20px;
+        }
+
+        .terminal-dot {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+        }
+
+        .terminal-dot:nth-child(1) { background: #ff5f56; }
+        .terminal-dot:nth-child(2) { background: #ffbd2e; }
+        .terminal-dot:nth-child(3) { background: #27ca3f; }
+
+        .terminal-title {
+            color: var(--neon-green);
+            font-family: 'Orbitron', sans-serif;
+        }
+
+        .terminal-body {
+            color: #00ff00;
+            font-size: 1.1rem;
+            line-height: 1.6;
+            max-height: 300px;
+            overflow-y: auto;
+        }
+
+        .terminal-body .prompt {
+            color: var(--secondary-color);
+        }
+
+        .terminal-body .command {
+            color: var(--text-color);
+        }
+
+        .terminal-body .output {
+            color: #94a3b8;
+            margin-bottom: 15px;
+        }
+
+        /* Secret Easter Egg */
+        .easter-egg {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            width: 50px;
+            height: 50px;
+            background: var(--primary-color);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            z-index: 1000;
+            opacity: 0.3;
+            transition: all 0.3s ease;
+            box-shadow: 0 0 20px var(--primary-color);
+        }
+
+        .easter-egg:hover {
+            opacity: 1;
+            transform: scale(1.2);
+        }
+
+        .easter-egg i {
+            color: black;
+            font-size: 1.5rem;
+        }
+
+        /* Loading Screen */
+        .loading-screen {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: var(--darker-bg);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            z-index: 10000;
+            transition: opacity 1s ease;
+        }
+
+        .loading-text {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 2rem;
+            margin-top: 30px;
+            background: linear-gradient(45deg, var(--primary-color), var(--secondary-color));
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+
+        .loading-bar {
+            width: 300px;
+            height: 4px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 2px;
+            margin-top: 20px;
+            overflow: hidden;
+        }
+
+        .loading-progress {
+            height: 100%;
+            background: linear-gradient(90deg, var(--primary-color), var(--secondary-color));
+            width: 0%;
+            transition: width 0.3s ease;
+        }
+    </style>
+</head>
+<body class="crt">
+    <!-- VHS Overlay -->
+    <div class="vhs-overlay"></div>
+
+    <!-- Loading Screen -->
+    <div class="loading-screen" id="loadingScreen">
+        <div class="portal" style="width: 200px; height: 200px;"></div>
+        <div class="loading-text">ENTERING THE UPSIDE DOWN...</div>
+        <div class="loading-bar">
+            <div class="loading-progress" id="loadingProgress"></div>
+        </div>
+    </div>
+
+    <!-- Easter Egg -->
+    <div class="easter-egg" id="easterEgg" title="Click for secret message">
+        <i class="fas fa-question"></i>
+    </div>
+
+    <!-- Portal Effects -->
+    <div class="portal" style="top: 5%; left: 5%;"></div>
+    <div class="portal" style="bottom: 5%; right: 5%; animation-duration: 50s;"></div>
+    
+    <!-- Demogorgon Effects -->
+    <div class="demogorgon" style="top: 15%; right: 10%;"></div>
+    <div class="demogorgon" style="bottom: 20%; left: 15%; animation-duration: 25s;"></div>
+
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg navbar-dark fixed-top">
+        <div class="container">
+            <a class="navbar-brand" href="#">
+                VEXORA <span class="upside-down">2026</span>
+                <span class="beta">β</span>
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="#home"><i class="fas fa-home me-2"></i>Home</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#about"><i class="fas fa-info-circle me-2"></i>About</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#timeline"><i class="fas fa-timeline me-2"></i>Timeline</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#gallery"><i class="fas fa-images me-2"></i>Gallery</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#stats"><i class="fas fa-chart-line me-2"></i>Live Stats</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#register"><i class="fas fa-user-plus me-2"></i>Register</a>
+                        <span class="badge bg-danger ms-1" id="navRegistrationCount">0</span>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero">
+        <div class="hero-bg"></div>
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-lg-10 mx-auto text-center">
+                    <div class="hero-content animate__animated animate__fadeIn">
+                        <h1 class="stranger-title">VEXORA 2026</h1>
+                        <h2 class="display-4 mb-4" style="color: var(--secondary-color); font-family: 'Bebas Neue', sans-serif; letter-spacing: 3px;">
+                            STRANGER THINGS HACKATHON
+                        </h2>
+                        <p class="lead mb-5" style="font-size: 1.4rem; max-width: 800px; margin: 0 auto;">
+                            <span class="text-primary">24-HOUR CODING ADVENTURE</span> • 
+                            <span class="text-accent">PARALLEL DIMENSIONS</span> • 
+                            <span class="text-success">RETRO-FUTURISTIC TECH</span>
+                        </p>
+                        
+                        <div class="countdown">
+                            <div class="countdown-item">
+                                <div class="countdown-value" id="days">00</div>
+                                <div class="countdown-label">Days</div>
+                            </div>
+                            <div class="countdown-item">
+                                <div class="countdown-value" id="hours">00</div>
+                                <div class="countdown-label">Hours</div>
+                            </div>
+                            <div class="countdown-item">
+                                <div class="countdown-value" id="minutes">00</div>
+                                <div class="countdown-label">Minutes</div>
+                            </div>
+                            <div class="countdown-item">
+                                <div class="countdown-value" id="seconds">00</div>
+                                <div class="countdown-label">Seconds</div>
+                            </div>
+                        </div>
+                        
+                        <div class="mt-5">
+                            <a href="#register" class="btn btn-stranger btn-lg me-3 animate__animated animate__pulse animate__infinite">
+                                <i class="fas fa-portal-enter me-2"></i>ENTER PORTAL
+                            </a>
+                            <a href="#about" class="btn btn-outline-primary btn-lg">
+                                <i class="fas fa-play-circle me-2"></i>WATCH TEASER
+                            </a>
+                        </div>
+
+                        <div class="mt-5">
+                            <div class="progress-container">
+                                <div class="progress-label">
+                                    <span>Registrations: <span id="registrationCount">0</span>/500</span>
+                                    <span id="registrationPercent">0%</span>
+                                </div>
+                                <div class="progress">
+                                    <div class="progress-bar" id="registrationProgress" style="width: 0%"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Live Stats Section -->
+    <section id="stats" class="py-5">
+        <div class="container">
+            <h2 class="section-title">Live <span class="text-primary">Stats</span></h2>
+            <p class="text-center mb-5 lead">Real-time hackathon statistics from the Upside Down</p>
+            
+            <div class="stats-container">
+                <div class="stat-card">
+                    <div class="stat-value" id="totalRegistrations">0</div>
+                    <div class="stat-label">Total Registrations</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-value" id="teamsRegistered">0</div>
+                    <div class="stat-label">Teams Formed</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-value" id="individualParticipants">0</div>
+                    <div class="stat-label">Individual Participants</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-value" id="spotsLeft">500</div>
+                    <div class="stat-label">Spots Available</div>
+                </div>
+            </div>
+
+            <!-- Terminal Window -->
+            <div class="terminal">
+                <div class="terminal-header">
+                    <div class="terminal-dots">
+                        <div class="terminal-dot"></div>
+                        <div class="terminal-dot"></div>
+                        <div class="terminal-dot"></div>
+                    </div>
+                    <div class="terminal-title">vexora-terminal [v1.0]</div>
+                </div>
+                <div class="terminal-body" id="terminalOutput">
+                    <div class="output"><span class="prompt">user@vexora:~$</span> <span class="command">connect --portal --upside-down</span></div>
+                    <div class="output">Establishing connection to parallel dimension...</div>
+                    <div class="output">Connection successful! Welcome to VEXORA 2026.</div>
+                    <div class="output"><span class="prompt">user@vexora:~$</span> <span class="command">show --registrations --live</span></div>
+                    <div class="output" id="terminalRegistrations">Loading live data...</div>
+                    <div class="output"><span class="prompt">user@vexora:~$</span> <span class="command" id="terminalCommand"></span></div>
+                </div>
+            </div>
+
+            <!-- Leaderboard -->
+            <div class="leaderboard">
+                <h3 class="mb-4 text-center"><i class="fas fa-crown me-2 text-warning"></i>Top Registered Teams</h3>
+                <div id="leaderboardList">
+                    <!-- Leaderboard items will be loaded by JavaScript -->
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="py-5" style="background-color: rgba(15, 23, 42, 0.3);">
+        <div class="container">
+            <h2 class="section-title">About <span class="text-danger">The Event</span></h2>
+            
+            <div class="row mb-5">
+                <div class="col-lg-6">
+                    <div class="h-100">
+                        <h3 class="mb-4" style="color: var(--primary-color); font-family: 'Creepster', cursive; font-size: 2.5rem;">
+                            <i class="fas fa-biohazard me-2"></i>What is VEXORA?
+                        </h3>
+                        <p class="fs-5">
+                            VEXORA 2026 is not just another hackathon—it's a journey into the <span class="text-primary">Upside Down of innovation</span>. 
+                            Organized by the Sathyabama Institute ACM Student Chapter, this 24-hour coding adventure challenges participants 
+                            to build extraordinary projects inspired by the Stranger Things universe.
+                        </p>
+                        <p class="fs-5">
+                            From <span class="text-accent">parallel dimension explorers</span> to <span class="text-success">retro-tech enthusiasts</span>, 
+                            VEXORA brings together the brightest minds to create solutions that bridge realities.
+                        </p>
+                    </div>
+                </div>
+                <div class="col-lg-6">
+                    <div class="h-100">
+                        <h3 class="mb-4" style="color: var(--secondary-color); font-family: 'Creepster', cursive; font-size: 2.5rem;">
+                            <i class="fas fa-university me-2"></i>About ACM Sathyabama
+                        </h3>
+                        <p class="fs-5">
+                            Founded on <span class="text-warning">13th December 2021</span>, the Sathyabama Institute ACM Student Chapter is a 
+                            vibrant community of computing enthusiasts under the Department of Computer Science and Engineering.
+                        </p>
+                        <div class="mt-4">
+                            <h5>Key Milestones:</h5>
+                            <ul class="list-unstyled">
+                                <li class="mb-2"><i class="fas fa-check-circle text-success me-2"></i>ACM Inauguration: Dec 13, 2021</li>
+                                <li class="mb-2"><i class="fas fa-check-circle text-success me-2"></i>SPICE 2K22 Innovation Expo</li>
+                                <li class="mb-2"><i class="fas fa-check-circle text-success me-2"></i>Horizon '23 & '24 Symposiums</li>
+                                <li class="mb-2"><i class="fas fa-check-circle text-success me-2"></i>Voyage 2023 & 2025 Talent Fests</li>
+                                <li class="mb-2"><i class="fas fa-check-circle text-success me-2"></i>ACM India Summits 2022-2024</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Event Tracks -->
+            <div class="row mt-5">
+                <div class="col-12">
+                    <h3 class="text-center mb-5" style="color: var(--accent-color); font-family: 'Creepster', cursive; font-size: 2.5rem;">
+                        <i class="fas fa-compass me-2"></i>Hackathon Tracks
+                    </h3>
+                    <div class="row">
+                        <div class="col-md-6 col-lg-3 mb-4">
+                            <div class="hackathon-card text-center h-100">
+                                <div class="card-body">
+                                    <div class="mb-3">
+                                        <i class="fas fa-door-open" style="font-size: 3.5rem; color: var(--primary-color);"></i>
+                                    </div>
+                                    <h4 class="card-title">The Upside Down</h4>
+                                    <p>Build applications that explore parallel dimensions and alternate realities.</p>
+                                    <div class="mt-3">
+                                        <span class="badge bg-dark me-1">VR/AR</span>
+                                        <span class="badge bg-dark me-1">3D</span>
+                                        <span class="badge bg-dark">Simulation</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-6 col-lg-3 mb-4">
+                            <div class="hackathon-card text-center h-100">
+                                <div class="card-body">
+                                    <div class="mb-3">
+                                        <i class="fas fa-flask" style="font-size: 3.5rem; color: var(--secondary-color);"></i>
+                                    </div>
+                                    <h4 class="card-title">Hawkins Lab</h4>
+                                    <p>Create investigation tools and data analysis platforms.</p>
+                                    <div class="mt-3">
+                                        <span class="badge bg-dark me-1">Data Science</span>
+                                        <span class="badge bg-dark me-1">AI/ML</span>
+                                        <span class="badge bg-dark">Visualization</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-6 col-lg-3 mb-4">
+                            <div class="hackathon-card text-center h-100">
+                                <div class="card-body">
+                                    <div class="mb-3">
+                                        <i class="fas fa-gamepad" style="font-size: 3.5rem; color: var(--accent-color);"></i>
+                                    </div>
+                                    <h4 class="card-title">Retro Tech</h4>
+                                    <p>Develop games and apps with 80s aesthetics and retro computing.</p>
+                                    <div class="mt-3">
+                                        <span class="badge bg-dark me-1">Games</span>
+                                        <span class="badge bg-dark me-1">UI/UX</span>
+                                        <span class="badge bg-dark">Creative</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-6 col-lg-3 mb-4">
+                            <div class="hackathon-card text-center h-100">
+                                <div class="card-body">
+                                    <div class="mb-3">
+                                        <i class="fas fa-users" style="font-size: 3.5rem; color: var(--neon-green);"></i>
+                                    </div>
+                                    <h4 class="card-title">Party Collaboration</h4>
+                                    <p>Build tools that enhance team collaboration and communication.</p>
+                                    <div class="mt-3">
+                                        <span class="badge bg-dark me-1">Productivity</span>
+                                        <span class="badge bg-dark me-1">Communication</span>
+                                        <span class="badge bg-dark">Tools</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Timeline Section -->
+    <section id="timeline" class="py-5">
+        <div class="container">
+            <h2 class="section-title">Event <span class="text-primary">Timeline</span></h2>
+            <p class="text-center mb-5 lead">The 24-hour journey through the Upside Down</p>
+            
+            <div class="timeline-container">
+                <!-- Timeline items will be loaded by JavaScript -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Gallery Section -->
+    <section id="gallery" class="py-5" style="background-color: rgba(15, 23, 42, 0.3);">
+        <div class="container">
+            <h2 class="section-title">ACM <span class="text-danger">Gallery</span></h2>
+            <p class="text-center mb-5 lead">Memories from Sathyabama ACM Chapter Events</p>
+            
+            <div class="gallery-container">
+                <div class="row g-4" id="acmGallery">
+                    <!-- Gallery items will be loaded by JavaScript -->
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Registration Section -->
+    <section id="register" class="py-5">
+        <div class="container">
+            <h2 class="section-title">Register <span class="text-primary">Now</span></h2>
+            <p class="text-center mb-5 lead">Secure your spot in the Upside Down before the portal closes!</p>
+            
+            <div class="row">
+                <div class="col-lg-10 mx-auto">
+                    <div class="registration-form">
+                        <form id="registrationForm">
+                            <div class="row">
+                                <div class="col-md-6 mb-4">
+                                    <label for="name" class="form-label">
+                                        <i class="fas fa-user me-2"></i>Full Name *
+                                    </label>
+                                    <input type="text" class="form-control" id="name" required placeholder="Enter your full name">
+                                </div>
+                                <div class="col-md-6 mb-4">
+                                    <label for="email" class="form-label">
+                                        <i class="fas fa-envelope me-2"></i>Email Address *
+                                    </label>
+                                    <input type="email" class="form-control" id="email" required placeholder="Enter your email">
+                                </div>
+                            </div>
+                            
+                            <div class="row">
+                                <div class="col-md-6 mb-4">
+                                    <label for="college" class="form-label">
+                                        <i class="fas fa-university me-2"></i>College/University *
+                                    </label>
+                                    <input type="text" class="form-control" id="college" required placeholder="Enter your institution">
+                                </div>
+                                <div class="col-md-6 mb-4">
+                                    <label for="phone" class="form-label">
+                                        <i class="fas fa-phone me-2"></i>Phone Number *
+                                    </label>
+                                    <input type="tel" class="form-control" id="phone" required placeholder="Enter your phone number">
+                                </div>
+                            </div>
+                            
+                            <div class="row">
+                                <div class="col-md-6 mb-4">
+                                    <label for="team" class="form-label">
+                                        <i class="fas fa-users me-2"></i>Team Name (Optional)
+                                    </label>
+                                    <input type="text" class="form-control" id="team" placeholder="Enter your team name">
+                                    <small class="text-muted">Max 4 members per team</small>
+                                </div>
+                                <div class="col-md-6 mb-4">
+                                    <label for="teamSize" class="form-label">
+                                        <i class="fas fa-user-friends me-2"></i>Team Size
+                                    </label>
+                                    <select class="form-select" id="teamSize">
+                                        <option value="1">Individual (1)</option>
+                                        <option value="2">2 Members</option>
+                                        <option value="3">3 Members</option>
+                                        <option value="4">4 Members</option>
+                                    </select>
+                                </div>
+                            </div>
+                            
+                            <div class="mb-4">
+                                <label for="skills" class="form-label">
+                                    <i class="fas fa-code me-2"></i>Technical Skills
+                                </label>
+                                <textarea class="form-control" id="skills" rows="3" placeholder="List your programming languages, frameworks, and areas of expertise"></textarea>
+                            </div>
+                            
+                            <div class="row">
+                                <div class="col-md-6 mb-4">
+                                    <label for="track" class="form-label">
+                                        <i class="fas fa-road me-2"></i>Preferred Track *
+                                    </label>
+                                    <select class="form-select" id="track" required>
+                                        <option value="">Select a track</option>
+                                        <option value="upside-down">The Upside Down</option>
+                                        <option value="hawkins-lab">Hawkins Lab</option>
+                                        <option value="retro-tech">Retro Tech</option>
+                                        <option value="collaboration">Party Collaboration</option>
+                                    </select>
+                                </div>
+                                
+                                <div class="col-md-6 mb-4">
+                                    <label for="experience" class="form-label">
+                                        <i class="fas fa-chart-line me-2"></i>Experience Level
+                                    </label>
+                                    <select class="form-select" id="experience">
+                                        <option value="beginner">Beginner</option>
+                                        <option value="intermediate" selected>Intermediate</option>
+                                        <option value="advanced">Advanced</option>
+                                        <option value="expert">Expert</option>
+                                    </select>
+                                </div>
+                            </div>
+                            
+                            <div class="mb-4">
+                                <label class="form-label">
+                                    <i class="fas fa-brain me-2"></i>How did you hear about VEXORA 2026?
+                                </label>
+                                <div class="row">
+                                    <div class="col-md-3 mb-2">
+                                        <div class="form-check">
+                                            <input class="form-check-input" type="checkbox" id="source1" value="ACM Chapter">
+                                            <label class="form-check-label" for="source1">ACM Chapter</label>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-3 mb-2">
+                                        <div class="form-check">
+                                            <input class="form-check-input" type="checkbox" id="source2" value="Social Media">
+                                            <label class="form-check-label" for="source2">Social Media</label>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-3 mb-2">
+                                        <div class="form-check">
+                                            <input class="form-check-input" type="checkbox" id="source3" value="Friends">
+                                            <label class="form-check-label" for="source3">Friends</label>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-3 mb-2">
+                                        <div class="form-check">
+                                            <input class="form-check-input" type="checkbox" id="source4" value="College Notice">
+                                            <label class="form-check-label" for="source4">College Notice</label>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="mb-4 form-check">
+                                <input type="checkbox" class="form-check-input" id="agree" required>
+                                <label class="form-check-label" for="agree">
+                                    I agree to the terms and conditions of VEXORA 2026 and acknowledge that 
+                                    entering the Upside Down may have unexpected effects on my code.
+                                </label>
+                            </div>
+                            
+                            <div class="mb-4 form-check">
+                                <input type="checkbox" class="form-check-input" id="newsletter" checked>
+                                <label class="form-check-label" for="newsletter">
+                                    Subscribe to VEXORA newsletter for updates and announcements
+                                </label>
+                            </div>
+                            
+                            <button type="submit" class="btn btn-stranger w-100 py-3">
+                                <i class="fas fa-paper-plane me-2"></i>Submit Registration
+                            </button>
+                            
+                            <div id="formMessage" class="mt-4 text-center"></div>
+                            
+                            <div class="mt-4 text-center text-muted">
+                                <small>
+                                    <i class="fas fa-exclamation-circle me-1"></i>
+                                    Registration closes on January 15, 2026. Limited to 500 participants.
+                                </small>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-4 mb-5">
+                    <h3 class="mb-4" style="color: var(--primary-color); font-family: 'Creepster', cursive; font-size: 2rem;">
+                        VEXORA <span class="upside-down">2026</span>
+                    </h3>
+                    <p class="mb-4">
+                        A Stranger Things themed hackathon organized by Sathyabama Institute ACM Student Chapter.
+                    </p>
+                    <div class="d-flex gap-3">
+                        <a href="#" class="text-decoration-none" style="color: var(--secondary-color);">
+                            <i class="fab fa-instagram fa-2x"></i>
+                        </a>
+                        <a href="#" class="text-decoration-none" style="color: var(--primary-color);">
+                            <i class="fab fa-twitter fa-2x"></i>
+                        </a>
+                        <a href="#" class="text-decoration-none" style="color: var(--accent-color);">
+                            <i class="fab fa-discord fa-2x"></i>
+                        </a>
+                        <a href="#" class="text-decoration-none" style="color: var(--neon-green);">
+                            <i class="fab fa-github fa-2x"></i>
+                        </a>
+                    </div>
+                </div>
+                
+                <div class="col-lg-4 mb-5">
+                    <h4 class="mb-4">Quick Links</h4>
+                    <div class="d-flex flex-column">
+                        <a href="#home" class="mb-3 text-decoration-none" style="color: var(--text-color);">
+                            <i class="fas fa-chevron-right me-2"></i> Home
+                        </a>
+                        <a href="#timeline" class="mb-3 text-decoration-none" style="color: var(--text-color);">
+                            <i class="fas fa-chevron-right me-2"></i> Event Timeline
+                        </a>
+                        <a href="#gallery" class="mb-3 text-decoration-none" style="color: var(--text-color);">
+                            <i class="fas fa-chevron-right me-2"></i> ACM Gallery
+                        </a>
+                        <a href="#stats" class="mb-3 text-decoration-none" style="color: var(--text-color);">
+                            <i class="fas fa-chevron-right me-2"></i> Live Stats
+                        </a>
+                        <a href="#register" class="mb-3 text-decoration-none" style="color: var(--text-color);">
+                            <i class="fas fa-chevron-right me-2"></i> Register
+                        </a>
+                    </div>
+                </div>
+                
+                <div class="col-lg-4 mb-5">
+                    <h4 class="mb-4">Contact ACM Sathyabama</h4>
+                    <p class="mb-3">
+                        <i class="fas fa-map-marker-alt me-2" style="color: var(--primary-color);"></i>
+                        Department of CSE, Sathyabama Institute, Chennai - 600119
+                    </p>
+                    <p class="mb-3">
+                        <i class="fas fa-envelope me-2" style="color: var(--secondary-color);"></i>
+                        acm@sathyabama.ac.in
+                    </p>
+                    <p class="mb-3">
+                        <i class="fas fa-phone me-2" style="color: var(--accent-color);"></i>
+                        +91 44 2450 3150
+                    </p>
+                    <p class="mb-3">
+                        <i class="fas fa-user-tie me-2" style="color: var(--neon-green);"></i>
+                        Faculty Coordinator: Dr. K. Ashokkumar
+                    </p>
+                </div>
+            </div>
+            
+            <hr class="my-5" style="border-color: rgba(255, 255, 255, 0.1);">
+            
+            <div class="row">
+                <div class="col-md-6 text-center text-md-start">
+                    <p>&copy; 2025 Sathyabama Institute ACM Student Chapter. All rights reserved.</p>
+                </div>
+                <div class="col-md-6 text-center text-md-end">
+                    <p>Designed with <i class="fas fa-heart" style="color: var(--primary-color);"></i> by ACM Sathyabama Web Team</p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Bootstrap JS Bundle -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/js/bootstrap.bundle.min.js"></script>
+    
+    <!-- Main JavaScript -->
+    <script>
+        // ======================
+        // BACKEND SIMULATION
+        // ======================
+        class VexoraBackend {
+            constructor() {
+                this.registrations = [];
+                this.maxRegistrations = 500;
+                this.loadFromStorage();
+                this.generateDemoData();
+            }
+            
+            generateDemoData() {
+                // Generate demo registrations if empty
+                if (this.registrations.length === 0) {
+                    const demoTeams = [
+                        { name: "The Hawkins Crew", members: 4, track: "upside-down", college: "Sathyabama Institute" },
+                        { name: "Eleven's Squad", members: 3, track: "hawkins-lab", college: "MIT Chennai" },
+                        { name: "Demogorgon Debuggers", members: 2, track: "retro-tech", college: "IIT Madras" },
+                        { name: "Upside Down Explorers", members: 4, track: "upside-down", college: "VIT Chennai" },
+                        { name: "Retro Coders", members: 3, track: "retro-tech", college: "Anna University" }
+                    ];
+                    
+                    demoTeams.forEach((team, index) => {
+                        this.registrations.push({
+                            id: Date.now() + index,
+                            teamName: team.name,
+                            teamSize: team.members,
+                            track: team.track,
+                            college: team.college,
+                            registeredAt: new Date(Date.now() - (index * 86400000)).toISOString(),
+                            status: 'confirmed'
+                        });
+                    });
+                    
+                    this.saveToStorage();
+                }
+            }
+            
+            register(data) {
+                if (this.registrations.length >= this.maxRegistrations) {
+                    return { 
+                        success: false, 
+                        message: "⚠️ Registration closed! The Upside Down portal has reached maximum capacity." 
+                    };
+                }
+                
+                const registration = {
+                    id: 'VX-' + Date.now().toString().slice(-6),
+                    ...data,
+                    registeredAt: new Date().toISOString(),
+                    status: 'confirmed',
+                    verificationCode: Math.random().toString(36).substring(2, 8).toUpperCase()
+                };
+                
+                this.registrations.push(registration);
+                this.saveToStorage();
+                
+                return { 
+                    success: true, 
+                    message: `🎉 Portal entry confirmed! Your registration ID: ${registration.id}`,
+                    registration
+                };
+            }
+            
+            getStats() {
+                const total = this.registrations.length;
+                const teams = this.registrations.filter(r => r.teamSize > 1).length;
+                const individuals = this.registrations.filter(r => r.teamSize === 1).length;
+                const spotsLeft = this.maxRegistrations - total;
+                const percentage = Math.round((total / this.maxRegistrations) * 100);
+                
+                return { total, teams, individuals, spotsLeft, percentage };
+            }
+            
+            getLeaderboard(limit = 5) {
+                return this.registrations
+                    .filter(r => r.teamName)
+                    .sort((a, b) => b.teamSize - a.teamSize || a.registeredAt.localeCompare(b.registeredAt))
+                    .slice(0, limit);
+            }
+            
+            saveToStorage() {
+                localStorage.setItem('vexora2026_registrations', JSON.stringify(this.registrations));
+            }
+            
+            loadFromStorage() {
+                const stored = localStorage.getItem('vexora2026_registrations');
+                if (stored) {
+                    this.registrations = JSON.parse(stored);
+                }
+            }
+        }
+
+        // Initialize backend
+        const backend = new VexoraBackend();
+
+        // ======================
+        // TIMELINE DATA
+        // ======================
+        const timelineData = [
+            {
+                time: "January 23, 2026 | 8:00 AM",
+                title: "Portal Opening & Registration",
+                description: "Welcome to the Upside Down! Check-in, team formation, and breakfast. Get your hackathon swag kit.",
+                icon: "fa-door-open",
+                location: "Main Auditorium"
+            },
+            {
+                time: "January 23, 2026 | 9:30 AM",
+                title: "Opening Ceremony & Keynote",
+                description: "Official welcome by ACM Faculty Coordinators. Keynote on 'Technology in the Stranger Things Universe'.",
+                icon: "fa-bullhorn",
+                location: "Keynote Hall"
+            },
+            {
+                time: "January 23, 2026 | 10:30 AM",
+                title: "Hacking Begins!",
+                description: "The 24-hour coding marathon starts! Theme announcement and problem statements revealed.",
+                icon: "fa-code",
+                location: "Hacking Arena"
+            },
+            {
+                time: "January 23, 2026 | 2:00 PM",
+                title: "Tech Workshops & Mentoring",
+                description: "Parallel workshops on Dimension APIs, Retro UI Design, and Supernatural Data Visualization.",
+                icon: "fa-chalkboard-teacher",
+                location: "Workshop Rooms"
+            },
+            {
+                time: "January 23, 2026 | 7:00 PM",
+                title: "Dinner & Networking",
+                description: "Pizza party! Network with participants, mentors, and industry professionals.",
+                icon: "fa-pizza-slice",
+                location: "Food Court"
+            },
+            {
+                time: "January 23, 2026 | 11:59 PM",
+                title: "Midnight Debugging Session",
+                description: "Energy drinks and snacks. Special debugging help for dimension-related code issues.",
+                icon: "fa-moon",
+                location: "Hacking Arena"
+            },
+            {
+                time: "January 24, 2026 | 6:00 AM",
+                title: "Sunrise Breakfast",
+                description: "Early bird breakfast. Morning yoga session to refresh for the final push.",
+                icon: "fa-sun",
+                location: "Courtyard"
+            },
+            {
+                time: "January 24, 2026 | 9:00 AM",
+                title: "Final 3 Hours!",
+                description: "Last stretch! Finalize projects, prepare demos, and submit code repositories.",
+                icon: "fa-stopwatch",
+                location: "Hacking Arena"
+            },
+            {
+                time: "January 24, 2026 | 12:00 PM",
+                title: "Hacking Ends & Submissions Due",
+                description: "Time's up! All submissions must be completed. Projects collected for judging.",
+                icon: "fa-flag-checkered",
+                location: "Submission Desk"
+            },
+            {
+                time: "January 24, 2026 | 2:00 PM",
+                title: "Project Presentations",
+                description: "Teams present projects to the judging panel. 5-minute demos followed by Q&A.",
+                icon: "fa-gavel",
+                location: "Presentation Hall"
+            },
+            {
+                time: "January 24, 2026 | 5:00 PM",
+                title: "Awards Ceremony & Closing",
+                description: "Winners announced. Prize distribution and closing remarks. Portal closes until next year!",
+                icon: "fa-trophy",
+                location: "Main Auditorium"
+            }
+        ];
+
+        // ======================
+        // GALLERY DATA
+        // ======================
+        const galleryData = [
+            {
+                title: "ACM Inauguration 2021",
+                date: "Dec 13, 2021",
+                description: "Founding ceremony of Sathyabama ACM Student Chapter",
+                category: "Milestone",
+                color: "primary"
+            },
+            {
+                title: "SPICE 2K22",
+                date: "April 11, 2022",
+                description: "Project Innovation Competition and Exhibition",
+                category: "Competition",
+                color: "secondary"
+            },
+            {
+                title: "Horizon '23 Symposium",
+                date: "March 23-24, 2023",
+                description: "Annual inter-department technical symposium",
+                category: "Symposium",
+                color: "accent"
+            },
+            {
+                title: "Voyage 2023",
+                date: "Nov 16-17, 2023",
+                description: "Talent fest for first-year students",
+                category: "Fest",
+                color: "success"
+            },
+            {
+                title: "ACM India Summit 2023",
+                date: "2023, Jaipur",
+                description: "Representation at national ACM summit",
+                category: "National Event",
+                color: "warning"
+            },
+            {
+                title: "Horizon '24 Symposium",
+                date: "July 18-19, 2024",
+                description: "Tech symposium with ACM-SIST and ACM-W SIST",
+                category: "Symposium",
+                color: "info"
+            },
+            {
+                title: "Debug Feast 2025",
+                date: "Sept 17, 2025",
+                description: "Coding adventure with food challenges",
+                category: "Workshop",
+                color: "danger"
+            },
+            {
+                title: "Prompt Alchemy Workshop",
+                date: "Sept 15, 2025",
+                description: "Generative AI and prompt engineering workshop",
+                category: "Workshop",
+                color: "purple"
+            }
+        ];
+
+        // ======================
+        // LOADING SCREEN
+        // ======================
+        function initLoadingScreen() {
+            const loadingScreen = document.getElementById('loadingScreen');
+            const loadingProgress = document.getElementById('loadingProgress');
+            
+            let progress = 0;
+            const interval = setInterval(() => {
+                progress += Math.random() * 15;
+                if (progress >= 100) {
+                    progress = 100;
+                    clearInterval(interval);
+                    
+                    loadingProgress.style.width = '100%';
+                    
+                    setTimeout(() => {
+                        loadingScreen.style.opacity = '0';
+                        setTimeout(() => {
+                            loadingScreen.style.display = 'none';
+                        }, 1000);
+                    }, 500);
+                }
+                loadingProgress.style.width = progress + '%';
+            }, 100);
+        }
+
+        // ======================
+        // COUNTDOWN TIMER
+        // ======================
+        function updateCountdown() {
+            const hackathonDate = new Date('January 23, 2026 09:00:00').getTime();
+            const now = new Date().getTime();
+            const timeLeft = hackathonDate - now;
+            
+            if (timeLeft > 0) {
+                const days = Math.floor(timeLeft / (1000 * 60 * 60 * 24));
+                const hours = Math.floor((timeLeft % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+                const minutes = Math.floor((timeLeft % (1000 * 60 * 60)) / (1000 * 60));
+                const seconds = Math.floor((timeLeft % (1000 * 60)) / 1000);
+                
+                document.getElementById('days').textContent = days.toString().padStart(2, '0');
+                document.getElementById('hours').textContent = hours.toString().padStart(2, '0');
+                document.getElementById('minutes').textContent = minutes.toString().padStart(2, '0');
+                document.getElementById('seconds').textContent = seconds.toString().padStart(2, '0');
+                
+                // Add urgency effects
+                if (timeLeft < 86400000) { // Less than 1 day
+                    document.querySelectorAll('.countdown-value').forEach(el => {
+                        el.style.animation = 'pulse 1s infinite';
+                    });
+                }
+            } else {
+                document.querySelector('.countdown').innerHTML = `
+                    <div class="alert alert-success text-center py-4" style="background: linear-gradient(45deg, rgba(16, 185, 129, 0.2), rgba(59, 130, 246, 0.2)); border: 2px solid var(--neon-green); border-radius: 20px;">
+                        <h3 class="text-success mb-2"><i class="fas fa-play-circle me-2"></i> Hackathon Started!</h3>
+                        <p class="mb-0">The coding adventure is underway! Follow our live stream for updates.</p>
+                    </div>
+                `;
+            }
+        }
+
+        // ======================
+        // UPDATE STATS
+        // ======================
+        function updateStats() {
+            const stats = backend.getStats();
+            
+            document.getElementById('totalRegistrations').textContent = stats.total;
+            document.getElementById('teamsRegistered').textContent = stats.teams;
+            document.getElementById('individualParticipants').textContent = stats.individuals;
+            document.getElementById('spotsLeft').textContent = stats.spotsLeft;
+            document.getElementById('registrationCount').textContent = `${stats.total}/500`;
+            document.getElementById('registrationPercent').textContent = `${stats.percentage}%`;
+            document.getElementById('registrationProgress').style.width = `${stats.percentage}%`;
+            document.getElementById('navRegistrationCount').textContent = stats.total;
+            
+            // Update terminal
+            const terminalOutput = document.getElementById('terminalRegistrations');
+            terminalOutput.innerHTML = `
+                Total Registrations: <span style="color: var(--primary-color);">${stats.total}</span><br>
+                Teams Formed: <span style="color: var(--secondary-color);">${stats.teams}</span><br>
+                Individual Participants: <span style="color: var(--accent-color);">${stats.individuals}</span><br>
+                Available Spots: <span style="color: var(--neon-green);">${stats.spotsLeft}</span>
+            `;
+            
+            // Update leaderboard
+            updateLeaderboard();
+        }
+
+        // ======================
+        // UPDATE LEADERBOARD
+        // ======================
+        function updateLeaderboard() {
+            const leaderboard = backend.getLeaderboard();
+            const container = document.getElementById('leaderboardList');
+            
+            container.innerHTML = '';
+            
+            leaderboard.forEach((team, index) => {
+                const badges = ['🥇', '🥈', '🥉', '4️⃣', '5️⃣'];
+                const item = document.createElement('div');
+                item.className = 'leaderboard-item';
+                item.innerHTML = `
+                    <div class="me-3" style="font-size: 1.5rem;">${badges[index] || '🔸'}</div>
+                    <div class="flex-grow-1">
+                        <h6 class="mb-1">${team.teamName}</h6>
+                        <div class="d-flex justify-content-between">
+                            <small class="text-muted">${team.college}</small>
+                            <small>${team.teamSize} members</small>
+                        </div>
+                    </div>
+                    <div class="ms-3">
+                        <span class="badge bg-${getTrackColor(team.track)}">${getTrackName(team.track)}</span>
+                    </div>
+                `;
+                container.appendChild(item);
+            });
+        }
+
+        // ======================
+        // RENDER TIMELINE
+        // ======================
+        function renderTimeline() {
+            const container = document.querySelector('.timeline-container');
+            
+            timelineData.forEach((item, index) => {
+                const timelineItem = document.createElement('div');
+                timelineItem.className = `timeline-item ${index % 2 === 0 ? 'left' : 'right'}`;
+                timelineItem.innerHTML = `
+                    <div class="timeline-content">
+                        <div class="timeline-date">
+                            <i class="fas ${item.icon} me-2" style="color: var(--${index % 3 === 0 ? 'primary' : index % 3 === 1 ? 'secondary' : 'accent'}-color);"></i>
+                            ${item.time}
+                        </div>
+                        <h4>${item.title}</h4>
+                        <p class="mb-3">${item.description}</p>
+                        <div class="badge bg-dark">${item.location}</div>
+                    </div>
+                `;
+                container.appendChild(timelineItem);
+            });
+            
+            // Add animation on scroll
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('visible');
+                    }
+                });
+            }, { threshold: 0.1 });
+            
+            document.querySelectorAll('.timeline-item').forEach(item => {
+                observer.observe(item);
+            });
+        }
+
+        // ======================
+        // RENDER GALLERY
+        // ======================
+        function renderGallery() {
+            const container = document.getElementById('acmGallery');
+            
+            galleryData.forEach(item => {
+                const col = document.createElement('div');
+                col.className = 'col-md-6 col-lg-3';
+                col.innerHTML = `
+                    <div class="gallery-item">
+                        <div class="gallery-img" style="background: linear-gradient(45deg, var(--${item.color}-color), rgba(var(--${item.color}-color), 0.3));"></div>
+                        <div class="gallery-caption">
+                            <h5>${item.title}</h5>
+                            <p class="mb-1"><small>${item.date}</small></p>
+                            <p class="mb-2">${item.description}</p>
+                            <span class="badge bg-${item.color}">${item.category}</span>
+                        </div>
+                    </div>
+                `;
+                container.appendChild(col);
+            });
+        }
+
+        // ======================
+        // FORM SUBMISSION
+        // ======================
+        document.getElementById('registrationForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            // Get form values
+            const formData = {
+                name: document.getElementById('name').value.trim(),
+                email: document.getElementById('email').value.trim(),
+                college: document.getElementById('college').value.trim(),
+                phone: document.getElementById('phone').value.trim(),
+                teamName: document.getElementById('team').value.trim() || 'Individual Participant',
+                teamSize: parseInt(document.getElementById('teamSize').value),
+                skills: document.getElementById('skills').value.trim(),
+                track: document.getElementById('track').value,
+                experience: document.getElementById('experience').value,
+                newsletter: document.getElementById('newsletter').checked
+            };
+            
+            // Validation
+            if (!formData.name || !formData.email || !formData.college || !formData.phone || !formData.track) {
+                showMessage('Please fill in all required fields.', 'danger');
+                return;
+            }
+            
+            if (!validateEmail(formData.email)) {
+                showMessage('Please enter a valid email address.', 'danger');
+                return;
+            }
+            
+            // Get referral sources
+            const sources = [];
+            for (let i = 1; i <= 4; i++) {
+                const checkbox = document.getElementById(`source${i}`);
+                if (checkbox.checked) sources.push(checkbox.value);
+            }
+            formData.sources = sources;
+            
+            // Submit to backend
+            const result = backend.register(formData);
+            
+            if (result.success) {
+                // Success message
+                const successHTML = `
+                    <div class="alert alert-success animate__animated animate__bounceIn" 
+                         style="background: linear-gradient(45deg, rgba(16, 185, 129, 0.2), rgba(59, 130, 246, 0.2)); 
+                                border: 2px solid var(--neon-green); 
+                                border-radius: 15px;
+                                padding: 25px;">
+                        <h4 class="text-success mb-3"><i class="fas fa-check-circle me-2"></i> Portal Entry Confirmed!</h4>
+                        <p class="mb-2">${result.message}</p>
+                        <p class="mb-2"><strong>Verification Code:</strong> ${result.registration.verificationCode}</p>
+                        <p class="mb-0"><small>Check your email for confirmation details. Welcome to the Upside Down!</small></p>
+                    </div>
+                `;
+                showMessage(successHTML, 'success');
+                
+                // Update stats
+                updateStats();
+                
+                // Reset form
+                setTimeout(() => {
+                    this.reset();
+                }, 2000);
+                
+                // Add to terminal
+                addTerminalOutput(`New registration: ${formData.name} (${formData.teamName})`);
+            } else {
+                showMessage(result.message, 'danger');
+            }
+        });
+
+        // ======================
+        // TERMINAL SIMULATION
+        // ======================
+        function addTerminalOutput(message) {
+            const terminal = document.getElementById('terminalOutput');
+            const newOutput = document.createElement('div');
+            newOutput.className = 'output';
+            newOutput.innerHTML = `<span class="prompt">system@vexora:~$</span> <span class="command">${message}</span>`;
+            terminal.appendChild(newOutput);
+            terminal.scrollTop = terminal.scrollHeight;
+        }
+
+        // ======================
+        // EASTER EGG
+        // ======================
+        document.getElementById('easterEgg').addEventListener('click', function() {
+            const messages = [
+                "The Demogorgon is watching... 👁️",
+                "Eleven approves your curiosity. 🧠",
+                "Welcome to the Upside Down! 🔮",
+                "Never stop running. 🏃‍♂️",
+                "Friends don't lie. 👥",
+                "The truth is out there. 🛸",
+                "Mouth-breather detected! 👃",
+                "Eggo waffles power this site. 🧇"
+            ];
+            
+            const randomMessage = messages[Math.floor(Math.random() * messages.length)];
+            
+            showMessage(`
+                <div class="alert alert-info animate__animated animate__tada" 
+                     style="background: linear-gradient(45deg, rgba(139, 92, 246, 0.2), rgba(59, 130, 246, 0.2)); 
+                            border: 2px solid var(--accent-color); 
+                            border-radius: 15px;">
+                    <h4 class="mb-2"><i class="fas fa-seedling me-2"></i> Easter Egg Found!</h4>
+                    <p class="mb-0">${randomMessage}</p>
+                </div>
+            `, 'info');
+            
+            // Change egg color
+            this.style.background = `linear-gradient(45deg, var(--accent-color), var(--primary-color))`;
+            this.innerHTML = '<i class="fas fa-star"></i>';
+            
+            setTimeout(() => {
+                this.style.background = 'var(--primary-color)';
+                this.innerHTML = '<i class="fas fa-question"></i>';
+            }, 3000);
+        });
+
+        // ======================
+        // HELPER FUNCTIONS
+        // ======================
+        function validateEmail(email) {
+            const re = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+            return re.test(email);
+        }
+
+        function showMessage(message, type) {
+            const messageDiv = document.getElementById('formMessage');
+            messageDiv.innerHTML = message;
+            messageDiv.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            
+            if (type !== 'success') {
+                setTimeout(() => {
+                    messageDiv.innerHTML = '';
+                }, 5000);
+            }
+        }
+
+        function getTrackName(track) {
+            const tracks = {
+                'upside-down': 'The Upside Down',
+                'hawkins-lab': 'Hawkins Lab',
+                'retro-tech': 'Retro Tech',
+                'collaboration': 'Party Collaboration'
+            };
+            return tracks[track] || track;
+        }
+
+        function getTrackColor(track) {
+            const colors = {
+                'upside-down': 'primary',
+                'hawkins-lab': 'secondary',
+                'retro-tech': 'accent',
+                'collaboration': 'success'
+            };
+            return colors[track] || 'dark';
+        }
+
+        // ======================
+        // INITIALIZATION
+        // ======================
+        document.addEventListener('DOMContentLoaded', function() {
+            // Initialize loading screen
+            initLoadingScreen();
+            
+            // Render components
+            renderTimeline();
+            renderGallery();
+            
+            // Initialize stats
+            updateStats();
+            
+            // Start countdown
+            setInterval(updateCountdown, 1000);
+            updateCountdown();
+            
+            // Add some terminal commands
+            const commands = [
+                "scan --dimensions --parallel",
+                "analyze --stranger-things --theme",
+                "load --hackathon --data",
+                "connect --participants --all",
+                "initialize --portal --sequence"
+            ];
+            
+            let commandIndex = 0;
+            setInterval(() => {
+                document.getElementById('terminalCommand').textContent = commands[commandIndex];
+                commandIndex = (commandIndex + 1) % commands.length;
+            }, 3000);
+            
+            // Navbar scroll effect
+            window.addEventListener('scroll', function() {
+                const navbar = document.querySelector('.navbar');
+                if (window.scrollY > 100) {
+                    navbar.style.background = 'linear-gradient(to bottom, rgba(10, 10, 10, 1), rgba(10, 10, 10, 0.98))';
+                    navbar.style.padding = '15px 0';
+                } else {
+                    navbar.style.background = 'linear-gradient(to bottom, rgba(10, 10, 10, 1), rgba(10, 10, 10, 0.9))';
+                    navbar.style.padding = '20px 0';
+                }
+            });
+            
+            // Smooth scrolling
+            document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+                anchor.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    const targetId = this.getAttribute('href');
+                    if (targetId === '#') return;
+                    
+                    const targetElement = document.querySelector(targetId);
+                    if (targetElement) {
+                        window.scrollTo({
+                            top: targetElement.offsetTop - 80,
+                            behavior: 'smooth'
+                        });
+                        
+                        // Close mobile navbar
+                        const navbarCollapse = document.querySelector('.navbar-collapse.show');
+                        if (navbarCollapse) {
+                            document.querySelector('.navbar-toggler').click();
+                        }
+                    }
+                });
+            });
+            
+            // Console welcome
+            console.log('%c🔮 VEXORA 2026 - Stranger Things Hackathon 🔮', 'font-size: 18px; font-weight: bold; color: #e11d48;');
+            console.log('%cEntering the Upside Down of innovation...', 'color: #8b5cf6;');
+            console.log(`%cCurrent registrations: ${backend.getStats().total}`, 'color: #10b981;');
+        });
+    </script>
+</body>
+</html>
